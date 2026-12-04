@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAENG RENTAL MOTOR — Sewa Motor Harian Mudah & Murah</title>
+<meta name="description" content="Sewa motor harian TAENG RENTAL MOTOR. Pilih motor, cek ketersediaan per tanggal, dapatkan nota dan konfirmasi via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="logo" data-testid="nav-logo"><span class="logo-mark">T</span><span>TAENG<b>RENTAL</b></span></a>
+  <div class="nav-links">
+    <a href="#armada-sec" data-testid="nav-armada">Armada</a>
+    <a href="#cara" data-testid="nav-cara">Cara Sewa</a>
+    <a href="#kontak" data-testid="nav-kontak">Kontak</a>
+  </div>
+  <a href="#armada-sec" class="btn btn-accent btn-sm" data-testid="nav-pesan-btn">Pesan Sekarang</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1722461132409-27b8f2d257f1?crop=entropy&cs=srgb&fm=jpg&q=80&w=1800" alt="Pengendara motor di jalan kota saat senja">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Sewa motor harian · <span data-info="GOWA">GOWA</span></p>
+    <h1 class="reveal d1">Jalan-jalan<br>tanpa ribet,<br><em>gas sekarang.</em></h1>
+    <p class="hero-sub reveal d2">Motor terawat, helm bersih, harga jelas. Sewa 3 hari hemat <b data-info="d3">10%</b>, 7 hari hemat <b data-info="d7">20%</b>.</p>
+
+    <form class="quick reveal d3" id="quick" data-testid="quick-check-form">
+      <div class="q-field"><label for="q-tgl">Tanggal ambil</label><input id="q-tgl" type="date" data-testid="quick-date-input"></div>
+      <div class="q-field"><label for="q-hari">Lama sewa</label>
+        <select id="q-hari" data-testid="quick-days-select">
+          <option value="1">1 hari</option><option value="2">2 hari</option><option value="3">3 hari (-10%)</option>
+          <option value="5">5 hari</option><option value="7">7 hari (-20%)</option><option value="14">14 hari</option><option value="30">30 hari</option>
+        </select></div>
+      <button class="btn btn-accent" type="submit" data-testid="quick-check-btn">Cek ketersediaan</button>
+    </form>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<section class="strip" aria-label="Keunggulan">
+  <div><b id="stat-motor">6</b><span>pilihan motor</span></div>
+  <div><b>Rp0</b><span>biaya tersembunyi</span></div>
+  <div><b>24 jam</b><span>bantuan darurat</span></div>
+  <div><b>-20%</b><span>diskon sewa mingguan</span></div>
+</section>
+
+<main class="wrap" id="armada-sec">
+  <section class="fleet" aria-labelledby="t-armada">
+    <div class="sec-head">
+      <h2 id="t-armada">Pilih motor</h2>
+      <p class="muted" id="periode-info" data-testid="periode-info"></p>
+    </div>
+
+    <div class="filters" data-testid="filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cari" type="search" placeholder="Cari motor, mis. NMAX" aria-label="Cari motor" data-testid="search-input">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter tipe"></div>
+      <select id="urut" aria-label="Urutkan" data-testid="sort-select">
+        <option value="rekom">Rekomendasi</option>
+        <option value="murah">Harga termurah</option>
+        <option value="mahal">Harga termahal</option>
+        <option value="cc">CC terbesar</option>
+      </select>
+      <label class="check small"><input type="checkbox" id="hanya-ada" data-testid="only-available-checkbox"> Hanya yang tersedia</label>
+    </div>
+
+    <div class="grid" id="armada" data-testid="fleet-grid"></div>
+  </section>
+
+  <aside class="book-wrap">
+    <form id="form" class="book" novalidate data-testid="booking-form">
+      <div class="book-head">
+        <h2>Pesan sewa</h2>
+        <span class="step-badge">Langkah 2</span>
+      </div>
+      <div class="picked" id="pilihan" data-testid="selected-motor">Belum ada motor dipilih. Klik salah satu motor di samping.</div>
+
+      <label for="nama">Nama penyewa</label>
+      <input id="nama" autocomplete="name" maxlength="40" placeholder="Nama sesuai KTP" data-testid="name-input">
+      <label for="hp">Nomor HP / WhatsApp</label>
+      <input id="hp" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08xxxxxxxxxx" data-testid="phone-input">
+
+      <div class="row">
+        <div><label for="tgl">Tanggal ambil</label><input id="tgl" type="date" data-testid="date-input"></div>
+        <div><label for="hari">Lama (hari)</label><input id="hari" type="number" min="1" max="30" value="1" data-testid="days-input"></div>
+      </div>
+
+      <label for="helm">Helm tambahan (<span data-info="helm">Rp5.000</span>/hari per helm)</label>
+      <select id="helm" data-testid="helmet-select"><option value="0">Tidak perlu (1 helm sudah termasuk)</option><option value="1">+1 helm</option><option value="2">+2 helm</option></select>
+
+      <label class="check"><input type="checkbox" id="antar" data-testid="delivery-checkbox"> Antar-jemput ke alamat (<span data-info="antar">Rp25.000</span>)</label>
+      <div id="alamat-wrap" hidden>
+        <label for="alamat">Alamat antar</label>
+        <input id="alamat" maxlength="120" placeholder="Nama hotel / jalan / patokan" data-testid="address-input">
+      </div>
+
+      <div class="sum" aria-live="polite" data-testid="price-summary">
+        <div><span>Sewa motor</span><span id="s-sewa">Rp0</span></div>
+        <div class="disc"><span id="s-diskon-label">Diskon</span><span id="s-diskon">-Rp0</span></div>
+        <div><span>Helm tambahan</span><span id="s-helm">Rp0</span></div>
+        <div><span>Antar-jemput</span><span id="s-antar">Rp0</span></div>
+        <div class="total"><span>Total bayar</span><span id="s-total" data-testid="total-price">Rp0</span></div>
+        <p class="hint" id="s-hint"></p>
+      </div>
+      <p class="err" id="err" role="alert" data-testid="form-error"></p>
+      <button class="btn btn-dark btn-block" type="submit" data-testid="submit-booking-btn">Buat pesanan &amp; nota</button>
+      <p class="fine">Pembayaran dilakukan saat pengambilan motor. Bawa KTP asli &amp; SIM C.</p>
+    </form>
+  </aside>
+</main>
+
+<section class="how wrap-narrow" id="cara">
+  <h2>Cara sewa, 4 langkah</h2>
+  <ol class="steps">
+    <li><b>01</b><h3>Pilih motor</h3><p>Cek ketersediaan sesuai tanggal dan lama sewa.</p></li>
+    <li><b>02</b><h3>Isi data</h3><p>Nama, nomor WhatsApp, tanggal ambil, dan tambahan.</p></li>
+    <li><b>03</b><h3>Kirim nota</h3><p>Nota otomatis dibuat, konfirmasi lewat WhatsApp.</p></li>
+    <li><b>04</b><h3>Ambil &amp; gas</h3><p>Bawa KTP &amp; SIM C, bayar, motor siap jalan.</p></li>
+  </ol>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap-narrow contact-grid">
+    <div>
+      <p class="eyebrow">Hubungi kami</p>
+      <h2 data-info="nama">TAENG RENTAL MOTOR</h2>
+      <ul class="info" data-testid="business-info">
+        <li><span>Alamat</span><b data-info="alamat">-</b></li>
+        <li><span>Jam buka</span><b data-info="jam">-</b></li>
+        <li><span>WhatsApp</span><b data-info="wa-tampil">-</b></li>
+      </ul>
+      <div class="contact-btns">
+        <a class="btn btn-accent" id="wa-link" target="_blank" rel="noopener" data-testid="contact-whatsapp-btn">Chat WhatsApp</a>
+        <a class="btn btn-line" id="maps-link" target="_blank" rel="noopener" data-testid="contact-maps-btn">Buka Google Maps</a>
+      </div>
+    </div>
+    <div class="rules">
+      <h3>Syarat sewa</h3>
+      <ul>
+        <li>KTP asli (ditahan selama masa sewa) &amp; SIM C aktif.</li>
+        <li>Bensin dikembalikan seperti saat pengambilan.</li>
+        <li>Keterlambatan dihitung per hari penuh.</li>
+        <li>Kerusakan akibat kelalaian menjadi tanggung jawab penyewa.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© <span id="tahun"></span> <span data-info="nama">TAENG RENTAL MOTOR</span></span>
+  <button type="button" class="link-btn" id="buka-admin" data-testid="open-admin-btn">Admin</button>
+</footer>
+
+<a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp" data-testid="floating-whatsapp-btn">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+</a>
+
+<dialog id="nota" class="nota" aria-labelledby="nota-judul" data-testid="receipt-dialog"></dialog>
+
+<dialog id="admin" class="admin" aria-label="Panel admin" data-testid="admin-dialog">
+  <div id="admin-login" class="admin-login">
+    <h2>Masuk admin</h2>
+    <p class="muted">Kata sandi bawaan: <code>admin123</code> — segera ganti di menu Pengaturan.</p>
+    <form id="login-form" data-testid="admin-login-form">
+      <label for="pw">Kata sandi</label>
+      <input id="pw" type="password" autocomplete="current-password" data-testid="admin-password-input">
+      <p class="err" id="login-err" role="alert" data-testid="admin-login-error"></p>
+      <div class="actions">
+        <button class="btn btn-line" type="button" data-close data-testid="admin-login-cancel-btn">Batal</button>
+        <button class="btn btn-dark" type="submit" data-testid="admin-login-submit-btn">Masuk</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="admin-app" class="admin-app" hidden>
+    <div class="admin-top">
+      <h2>Panel admin</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-tab="transaksi" data-testid="admin-tab-transaksi">Transaksi</button>
+        <button type="button" class="tab" role="tab" data-tab="motor" data-testid="admin-tab-motor">Motor</button>
+        <button type="button" class="tab" role="tab" data-tab="setelan" data-testid="admin-tab-setelan">Pengaturan</button>
+      </div>
+      <div class="admin-top-act">
+        <button class="btn btn-line btn-sm" type="button" id="logout" data-testid="admin-logout-btn">Keluar</button>
+        <button class="btn btn-dark btn-sm" type="button" data-close data-testid="admin-close-btn">Tutup</button>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="transaksi">
+      <div class="stats" id="stats" data-testid="admin-stats"></div>
+      <div class="panel-bar">
+        <select id="f-status" aria-label="Filter status" data-testid="admin-status-filter">
+          <option value="">Semua status</option><option value="aktif">Sedang disewa</option><option value="selesai">Sudah kembali</option><option value="batal">Dibatalkan</option>
+        </select>
+        <input id="f-cari" type="search" placeholder="Cari kode / nama / HP" data-testid="admin-trx-search">
+        <button class="btn btn-line btn-sm" type="button" id="ekspor" data-testid="admin-export-csv-btn">Ekspor CSV</button>
+      </div>
+      <div class="tw" id="riwayat" data-testid="admin-transactions-table"></div>
+    </div>
+
+    <div class="panel" data-panel="motor" hidden>
+      <form id="motor-form" class="motor-form" data-testid="admin-motor-form">
+        <h3 id="motor-form-judul">Tambah motor</h3>
+        <input type="hidden" id="m-id">
+        <div class="mf-grid">
+          <div><label for="m-nama">Nama motor</label><input id="m-nama" maxlength="40" data-testid="admin-motor-name-input"></div>
+          <div><label for="m-tipe">Tipe</label><select id="m-tipe" data-testid="admin-motor-type-select"><option value="matic">Matic</option><option value="bebek">Bebek</option><option value="sport">Sport</option><option value="trail">Trail</option></select></div>
+          <div><label for="m-cc">CC</label><input id="m-cc" type="number" min="50" max="1500" data-testid="admin-motor-cc-input"></div>
+          <div><label for="m-harga">Harga / hari (Rp)</label><input id="m-harga" type="number" min="0" step="5000" data-testid="admin-motor-price-input"></div>
+          <div><label for="m-unit">Jumlah unit</label><input id="m-unit" type="number" min="0" max="99" data-testid="admin-motor-units-input"></div>
+          <div><label for="m-foto">Foto (URL)</label><input id="m-foto" placeholder="https://..." data-testid="admin-motor-photo-url-input"></div>
+          <div><label for="m-file">atau unggah foto</label><input id="m-file" type="file" accept="image/*" data-testid="admin-motor-photo-file-input"></div>
+        </div>
+        <p class="err" id="m-err" role="alert" data-testid="admin-motor-error"></p>
+        <div class="actions">
+          <button class="btn btn-line" type="button" id="m-batal" data-testid="admin-motor-cancel-btn">Kosongkan</button>
+          <button class="btn btn-dark" type="submit" data-testid="admin-motor-save-btn">Simpan motor</button>
+        </div>
+      </form>
+      <div class="tw" id="motor-list" data-testid="admin-motor-list"></div>
+    </div>
+
+    <div class="panel" data-panel="setelan" hidden>
+      <form id="set-form" class="motor-form" data-testid="admin-settings-form">
+        <h3>Info usaha</h3>
+        <div class="mf-grid">
+          <div><label for="st-nama">Nama usaha</label><input id="st-nama" maxlength="50" data-testid="settings-name-input"></div>
+          <div><label for="st-wa">Nomor WhatsApp (format 6282298752417)</label><input id="st-wa" inputmode="tel" maxlength="16" data-testid="settings-wa-input"></div>
+          <div class="span2"><label for="st-alamat">Alamat</label><input id="st-alamat" maxlength="140" data-testid="settings-address-input"></div>
+          <div><label for="st-kota">Kota</label><input id="st-kota" maxlength="40" data-testid="settings-city-input"></div>
+          <div><label for="st-jam">Jam buka</label><input id="st-jam" maxlength="60" data-testid="settings-hours-input"></div>
+        </div>
+        <h3>Harga &amp; diskon</h3>
+        <div class="mf-grid">
+          <div><label for="st-helm">Helm tambahan / hari (Rp)</label><input id="st-helm" type="number" min="0" data-testid="settings-helmet-input"></div>
+          <div><label for="st-antar">Antar-jemput (Rp)</label><input id="st-antar" type="number" min="0" data-testid="settings-delivery-input"></div>
+          <div><label for="st-d3">Diskon ≥3 hari (%)</label><input id="st-d3" type="number" min="0" max="90" data-testid="settings-disc3-input"></div>
+          <div><label for="st-d7">Diskon ≥7 hari (%)</label><input id="st-d7" type="number" min="0" max="90" data-testid="settings-disc7-input"></div>
+        </div>
+        <p class="ok-msg" id="st-ok" role="status" data-testid="settings-saved-msg"></p>
+        <div class="actions"><button class="btn btn-dark" type="submit" data-testid="settings-save-btn">Simpan pengaturan</button></div>
+      </form>
+
+      <form id="pw-form" class="motor-form" data-testid="admin-password-form">
+        <h3>Ganti kata sandi</h3>
+        <div class="mf-grid">
+          <div><label for="pw-lama">Sandi lama</label><input id="pw-lama" type="password" data-testid="old-password-input"></div>
+          <div><label for="pw-baru">Sandi baru (min. 6)</label><input id="pw-baru" type="password" data-testid="new-password-input"></div>
+        </div>
+        <p class="err" id="pw-err" role="alert" data-testid="password-change-msg"></p>
+        <div class="actions"><button class="btn btn-dark" type="submit" data-testid="password-save-btn">Ganti sandi</button></div>
+      </form>
+
+      <div class="motor-form danger">
+        <h3>Zona berbahaya</h3>
+        <p class="muted">Menghapus semua transaksi &amp; mengembalikan daftar motor ke bawaan.</p>
+        <button class="btn btn-danger" type="button" id="reset-data" data-testid="reset-data-btn">Reset semua data</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" data-testid="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
